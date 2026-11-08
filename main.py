@@ -1,6 +1,20 @@
 import sys
 from random import randint
 
+import numpy as np
+
+
+def func_a(arr):
+    if arr == []:
+        print('Пустой массив')
+        return
+
+    column_sums = np.sum(arr, axis=0)
+    row_sums = np.sum(arr, axis=1)
+
+    print('Суммы столбцов:', column_sums)
+    print('Суммы строк:', row_sums)
+
 
 def main():
     height = 0
@@ -51,7 +65,14 @@ def main():
                 for row in arr:
                    print(" ".join([f"{n:<4}" for n in row]))
             case "4":
-                pass
+                print('Выполнить...')
+                print('a. Вычислить сумму элементов каждого столбца и строки.')
+                choice = input('> ').lower()
+                match choice:
+                    case 'a':
+                        func_a(arr)
+                        print('0. Назад!')
+                        input('> ')
             case "5":
                 sys.exit(0)
             case _:
