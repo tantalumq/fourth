@@ -1,3 +1,6 @@
+import sys
+
+
 def main():
     while True:
         print('1. Ввод размера массива')
@@ -16,6 +19,6 @@ def main():
             case "4":
                 pass
             case "5":
-                pass
+                sys.exit(0)
             case _:
                 print("Некорректный ввод")
