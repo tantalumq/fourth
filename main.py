@@ -16,6 +16,14 @@ def func_a(arr):
     print('Суммы строк:', row_sums)
 
 
+def func_b(arr):
+    if arr == []:
+        print('Пустой массив')
+        return
+
+    print('Сумма: ', np.triu(arr, k=1).sum())
+
+
 def main():
     height = 0
     width = 0
@@ -61,18 +69,27 @@ def main():
                             arr.append(row)
                     case "3":
                         continue
+                    case _:
+                        print('Некорректный ввод')
             case "3":
                 for row in arr:
                    print(" ".join([f"{n:<4}" for n in row]))
             case "4":
                 print('Выполнить...')
                 print('a. Вычислить сумму элементов каждого столбца и строки.')
+                print('b. Вычислить сумму элементов массива, расположенных выше главной диагонали.')
                 choice = input('> ').lower()
                 match choice:
                     case 'a':
                         func_a(arr)
                         print('0. Назад!')
                         input('> ')
+                    case 'b':
+                        func_b(arr)
+                        print('0. Назад!')
+                        input('> ')
+                    case _:
+                        print("Некорректный ввод")
             case "5":
                 sys.exit(0)
             case _:
