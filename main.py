@@ -5,10 +5,6 @@ import numpy as np
 
 
 def func_a(arr):
-    if arr == []:
-        print('Пустой массив')
-        return
-
     column_sums = np.sum(arr, axis=0)
     row_sums = np.sum(arr, axis=1)
 
@@ -17,22 +13,20 @@ def func_a(arr):
 
 
 def func_b(arr):
-    if arr == []:
-        print('Пустой массив')
-        return
-
     print('Сумма: ', np.triu(arr, k=1).sum())
 
 def func_c(arr):
-    if arr == []:
-        print('Пустой массив')
-        return
     k = 0
     for row in np.triu(arr, k=1):
         for el in row:
             if el > 0:
                 k += 1
     print('Кол-во:', k)
+
+def func_d(arr):
+    print('Отсортированный массив:')
+    for row in np.sort(arr, axis=0):
+        print(" ".join([f"{n:<4}" for n in row]))
 
 
 def main():
@@ -83,13 +77,20 @@ def main():
                     case _:
                         print('Некорректный ввод')
             case "3":
+                if arr == []:
+                    print('Пустой массив')
+                    continue
                 for row in arr:
                    print(" ".join([f"{n:<4}" for n in row]))
             case "4":
+                if arr == []:
+                    print('Пустой массив')
+                    continue
                 print('Выполнить...')
                 print('a. Вычислить сумму элементов каждого столбца и строки.')
                 print('b. Вычислить сумму элементов массива, расположенных выше главной диагонали.')
                 print('c. Найти количество положительных элементов массива, расположенных выше главной диагонали.')
+                print('d. Упорядочить по возрастанию элементы каждого столбца матрицы.')
                 choice = input('> ').lower()
                 match choice:
                     case 'a':
@@ -102,6 +103,10 @@ def main():
                         input('> ')
                     case 'c':
                         func_c(arr)
+                        print('0. Назад!')
+                        input('> ')
+                    case 'd':
+                        func_d(arr)
                         print('0. Назад!')
                         input('> ')
                     case _:
