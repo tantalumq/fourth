@@ -28,6 +28,12 @@ def func_d(arr):
     for row in np.sort(arr, axis=0):
         print(" ".join([f"{n:<4}" for n in row]))
 
+def func_e(arr):
+    row_sums = np.sum(arr, axis=1)
+    max_idx = np.argmax(row_sums)
+
+    print(f"Строка с наибольшей суммой (индекс = {max_idx}, сумма = {row_sums[max_idx]}): {arr[max_idx]}")
+
 
 def main():
     height = 0
@@ -91,6 +97,7 @@ def main():
                 print('b. Вычислить сумму элементов массива, расположенных выше главной диагонали.')
                 print('c. Найти количество положительных элементов массива, расположенных выше главной диагонали.')
                 print('d. Упорядочить по возрастанию элементы каждого столбца матрицы.')
+                print('e. Найти строку с наибольшей суммой элементов..')
                 choice = input('> ').lower()
                 match choice:
                     case 'a':
@@ -107,6 +114,11 @@ def main():
                         input('> ')
                     case 'd':
                         func_d(arr)
+                        print('0. Назад!')
+                        input('> ')
+
+                    case 'e':
+                        func_e(arr)
                         print('0. Назад!')
                         input('> ')
                     case _:
