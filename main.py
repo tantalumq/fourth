@@ -48,7 +48,8 @@ def main():
                     case "3":
                         continue
             case "3":
-                pass
+                for row in arr:
+                   print(" ".join([f"{n:<4}" for n in row]))
             case "4":
                 pass
             case "5":
