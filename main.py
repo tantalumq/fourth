@@ -2,6 +2,9 @@ import sys
 
 
 def main():
+    height = 0
+    width = 0
+
     while True:
         print('1. Ввод размера массива')
         print('2. Создание массива')
@@ -11,7 +14,8 @@ def main():
         choice = input()
         match choice:
             case "1":
-                pass
+                height = int(input('Введите кол-во строк\n> '))
+                width = int(input('Введите кол-во столбцов\n> '))
             case "2":
                 pass
             case "3":
