@@ -23,6 +23,17 @@ def func_b(arr):
 
     print('Сумма: ', np.triu(arr, k=1).sum())
 
+def func_c(arr):
+    if arr == []:
+        print('Пустой массив')
+        return
+    k = 0
+    for row in np.triu(arr, k=1):
+        for el in row:
+            if el > 0:
+                k += 1
+    print('Кол-во:', k)
+
 
 def main():
     height = 0
@@ -78,6 +89,7 @@ def main():
                 print('Выполнить...')
                 print('a. Вычислить сумму элементов каждого столбца и строки.')
                 print('b. Вычислить сумму элементов массива, расположенных выше главной диагонали.')
+                print('c. Найти количество положительных элементов массива, расположенных выше главной диагонали.')
                 choice = input('> ').lower()
                 match choice:
                     case 'a':
@@ -86,6 +98,10 @@ def main():
                         input('> ')
                     case 'b':
                         func_b(arr)
+                        print('0. Назад!')
+                        input('> ')
+                    case 'c':
+                        func_c(arr)
                         print('0. Назад!')
                         input('> ')
                     case _:
